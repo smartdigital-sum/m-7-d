@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaTech — Future of Gadgets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;600;700&family=JetBrains+Mono:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">×</button>
+      <ul class="mobile-menu-links">
+        <li><a href="#categories" onclick="closeMobileMenu()">Categories</a></li>
+        <li><a href="#products" onclick="closeMobileMenu()">Products</a></li>
+        <li><a href="#deal" onclick="closeMobileMenu()">Deals</a></li>
+        <li><a href="#why" onclick="closeMobileMenu()">Why Us</a></li>
+        <li><a href="#faq" onclick="closeMobileMenu()">FAQ</a></li>
+        <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quickViewOverlay" onclick="closeQuickView()"></div>
+    <div class="quick-view-modal" id="quickViewModal">
+      <button class="modal-close" onclick="closeQuickView()">×</button>
+      <div class="modal-content">
+        <div class="modal-img" id="modalImg">
+          <span class="modal-badge" id="modalBadge">New</span>
+          <span id="modalEmoji">📱</span>
+        </div>
+        <div class="modal-info">
+          <div class="modal-brand" id="modalBrand">Samsung</div>
+          <div class="modal-name" id="modalName">Galaxy S25 Ultra</div>
+          <div class="modal-spec" id="modalSpec">12GB RAM • 256GB • 6.8" AMOLED</div>
+          <div class="modal-price">
+            <span id="modalPrice">₹1,24,999</span>
+            <span class="modal-old-price" id="modalOldPrice">₹1,34,999</span>
+          </div>
+          <div class="modal-stock">✓ In Stock</div>
+          <div class="modal-actions">
+            <button class="modal-btn modal-btn-primary" onclick="enquireProduct()">Enquire Now</button>
+            <button class="modal-btn modal-btn-secondary" onclick="closeQuickView()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+      <a href="#home" class="nav-logo">NOVA<span>TECH</span></a>
+      <ul class="nav-links">
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#deal">Deals</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <!-- Search -->
+        <div class="search-container">
+          <button class="search-btn" onclick="toggleSearch()" title="Search">🔍</button>
+          <div class="search-dropdown" id="searchDropdown">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search products..." oninput="handleSearch(this.value)">
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </div>
+        <button
+          class="nav-cta"
+          onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })"
+        >
+          Visit Store
+        </button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="menu" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div style="flex: 1; max-width: 640px; position: relative; z-index: 2">
+        <div class="hero-badge">🔵 New Arrivals — 2025 Collection Live</div>
+        <h1 class="hero-title">
+          Tomorrow's Tech,<br />
+          <span class="line2">Today's Price.</span>
+        </h1>
+        <p class="hero-sub">
+          From flagship smartphones to pro-grade laptops — discover the latest
+          gadgets handpicked for performance, style, and value. Walk in to the
+          future.
+        </p>
+        <div class="hero-actions">
+          <button
+            class="btn-primary"
+            onclick="
+              document
+                .getElementById('products')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            Explore Products
+          </button>
+          <button
+            class="btn-secondary"
+            onclick="
+              document
+                .getElementById('deal')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            Today's Deals →
+          </button>
+        </div>
+      </div>
+      <div class="hero-phone" aria-hidden="true">
+        <svg
+          viewBox="0 0 280 500"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Phone body -->
+          <rect
+            x="20"
+            y="10"
+            width="240"
+            height="480"
+            rx="30"
+            fill="url(#phoneGrad)"
+            stroke="rgba(0,229,255,0.5)"
+            stroke-width="1.5"
+          />
+          <!-- Screen -->
+          <rect
+            x="30"
+            y="25"
+            width="220"
+            height="450"
+            rx="24"
+            fill="url(#screenGrad)"
+          />
+          <!-- Notch -->
+          <rect x="100" y="30" width="80" height="18" rx="9" fill="#050811" />
+          <!-- App icons grid -->
+          <rect
+            x="55"
+            y="80"
+            width="38"
+            height="38"
+            rx="8"
+            fill="rgba(0,229,255,0.2)"
+            stroke="rgba(0,229,255,0.4)"
+            stroke-width="1"
+          />
+          <rect
+            x="111"
+            y="80"
+            width="38"
+            height="38"
+            rx="8"
+            fill="rgba(41,121,255,0.2)"
+            stroke="rgba(41,121,255,0.4)"
+            stroke-width="1"
+          />
+          <rect
+            x="167"
+            y="80"
+            width="38"
+            height="38"
+            rx="8"
+            fill="rgba(124,77,255,0.2)"
+            stroke="rgba(124,77,255,0.4)"
+            stroke-width="1"
+          />
+          <rect
+            x="55"
+            y="132"
+            width="38"
+            height="38"
+            rx="8"
+            fill="rgba(0,230,118,0.2)"
+            stroke="rgba(0,230,118,0.4)"
+            stroke-width="1"
+          />
+          <rect
+            x="111"
+            y="132"
+            width="38"
+            height="38"
+            rx="8"
+            fill="rgba(0,229,255,0.15)"
+            stroke="rgba(0,229,255,0.3)"
+            stroke-width="1"
+          />
+          <rect
+            x="167"
+            y="132"
+            width="38"
+            height="38"
+            rx="8"
+            fill="rgba(255,64,129,0.2)"
+            stroke="rgba(255,64,129,0.4)"
+            stroke-width="1"
+          />
+          <!-- Battery / signal lines -->
+          <rect
+            x="55"
+            y="210"
+            width="170"
+            height="8"
+            rx="4"
+            fill="rgba(0,229,255,0.3)"
+          />
+          <rect
+            x="55"
+            y="210"
+            width="120"
+            height="8"
+            rx="4"
+            fill="url(#barGrad)"
+          />
+          <rect
+            x="55"
+            y="228"
+            width="170"
+            height="5"
+            rx="2.5"
+            fill="rgba(255,255,255,0.08)"
+          />
+          <rect
+            x="55"
+            y="241"
+            width="140"
+            height="5"
+            rx="2.5"
+            fill="rgba(255,255,255,0.08)"
+          />
+          <!-- Home indicator -->
+          <rect
+            x="110"
+            y="460"
+            width="60"
+            height="4"
+            rx="2"
+            fill="rgba(255,255,255,0.3)"
+          />
+          <!-- Glow circle -->
+          <circle
+            cx="140"
+            cy="300"
+            r="80"
+            fill="url(#glowCirc)"
+            opacity="0.5"
+          />
+          <!-- Emoji in center -->
+          <text x="120" y="320" font-size="52" text-anchor="middle">📱</text>
+          <!-- Side buttons -->
+          <rect
+            x="14"
+            y="100"
+            width="6"
+            height="40"
+            rx="3"
+            fill="rgba(0,229,255,0.4)"
+          />
+          <rect
+            x="14"
+            y="155"
+            width="6"
+            height="55"
+            rx="3"
+            fill="rgba(0,229,255,0.4)"
+          />
+          <rect
+            x="260"
+            y="120"
+            width="6"
+            height="60"
+            rx="3"
+            fill="rgba(0,229,255,0.4)"
+          />
+          <defs>
+            <linearGradient
+              id="phoneGrad"
+              x1="20"
+              y1="10"
+              x2="260"
+              y2="490"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#0d1526" />
+              <stop offset="100%" stop-color="#050811" />
+            </linearGradient>
+            <linearGradient
+              id="screenGrad"
+              x1="30"
+              y1="25"
+              x2="250"
+              y2="475"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#0a1020" />
+              <stop offset="100%" stop-color="#060c18" />
+            </linearGradient>
+            <linearGradient
+              id="barGrad"
+              x1="55"
+              y1="0"
+              x2="225"
+              y2="0"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#00e5ff" />
+              <stop offset="100%" stop-color="#2979ff" />
+            </linearGradient>
+            <radialGradient id="glowCirc" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#00e5ff" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-target="500">0</span
+          ><span class="stat-label">Gadgets in Stock</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-target="50">0</span
+          ><span class="stat-label">Top Brands</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-target="2400">0</span
+          ><span class="stat-label">Happy Customers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-target="5">0</span
+          ><span class="stat-label">Years of Trust</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Smartphones</span><span class="dot">✦</span> <span>Laptops</span
+        ><span class="dot">✦</span> <span>Smart Watches</span
+        ><span class="dot">✦</span> <span>True Wireless Earbuds</span
+        ><span class="dot">✦</span> <span>Tablets</span
+        ><span class="dot">✦</span> <span>Gaming Gear</span
+        ><span class="dot">✦</span> <span>DSLR &amp; Cameras</span
+        ><span class="dot">✦</span> <span>Power Banks</span
+        ><span class="dot">✦</span> <span>Smart TVs</span
+        ><span class="dot">✦</span> <span>Accessories</span
+        ><span class="dot">✦</span> <span>Smartphones</span
+        ><span class="dot">✦</span> <span>Laptops</span
+        ><span class="dot">✦</span> <span>Smart Watches</span
+        ><span class="dot">✦</span> <span>True Wireless Earbuds</span
+        ><span class="dot">✦</span> <span>Tablets</span
+        ><span class="dot">✦</span> <span>Gaming Gear</span
+        ><span class="dot">✦</span> <span>DSLR &amp; Cameras</span
+        ><span class="dot">✦</span> <span>Power Banks</span
+        ><span class="dot">✦</span> <span>Smart TVs</span
+        ><span class="dot">✦</span> <span>Accessories</span
+        ><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section id="categories">
+      <div class="section-label">Browse</div>
+      <h2 class="section-title reveal">Shop by Category</h2>
+      <p class="section-sub reveal">
+        Everything you need, organized for easy discovery.
+      </p>
+      <div class="grid">
+        <div class="cat-card reveal reveal-delay-1">
+          <span class="cat-icon">📱</span>
+          <div class="cat-name">Smartphones</div>
+          <div class="cat-count">80+ models</div>
+        </div>
+        <div class="cat-card reveal reveal-delay-2">
+          <span class="cat-icon">💻</span>
+          <div class="cat-name">Laptops</div>
+          <div class="cat-count">40+ models</div>
+        </div>
+        <div class="cat-card reveal reveal-delay-3">
+          <span class="cat-icon">⌚</span>
+          <div class="cat-name">Smart Watches</div>
+          <div class="cat-count">35+ models</div>
+        </div>
+        <div class="cat-card reveal reveal-delay-4">
+          <span class="cat-icon">🎧</span>
+          <div class="cat-name">Earbuds & Audio</div>
+          <div class="cat-count">60+ models</div>
+        </div>
+        <div class="cat-card reveal reveal-delay-1">
+          <span class="cat-icon">📷</span>
+          <div class="cat-name">Cameras</div>
+          <div class="cat-count">25+ models</div>
+        </div>
+        <div class="cat-card reveal reveal-delay-2">
+          <span class="cat-icon">🎮</span>
+          <div class="cat-name">Gaming</div>
+          <div class="cat-count">50+ items</div>
+        </div>
+        <div class="cat-card reveal reveal-delay-3">
+          <span class="cat-icon">📡</span>
+          <div class="cat-name">Networking</div>
+          <div class="cat-count">20+ items</div>
+        </div>
+        <div class="cat-card reveal reveal-delay-4">
+          <span class="cat-icon">🔌</span>
+          <div class="cat-name">Accessories</div>
+          <div class="cat-count">200+ items</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+      <div class="products-header reveal">
+        <div>
+          <div class="section-label">Catalog</div>
+          <h2 class="section-title">Featured Products</h2>
+          <div class="filter-tabs">
+            <button class="tab active" onclick="filterTab(this, 'all')">
+              All
+            </button>
+            <button class="tab" onclick="filterTab(this, 'phones')">
+              Phones
+            </button>
+            <button class="tab" onclick="filterTab(this, 'laptops')">
+              Laptops
+            </button>
+            <button class="tab" onclick="filterTab(this, 'audio')">
+              Audio
+            </button>
+            <button class="tab" onclick="filterTab(this, 'wearables')">
+              Wearables
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <!-- Cards rendered by JS -->
+      </div>
+    </section>
+
+    <!-- DEAL BANNER -->
+    <section id="deal">
+      <div class="deal-inner">
+        <div class="deal-text reveal">
+          <div class="section-label">Limited Time</div>
+          <h2 class="deal-title">Flash Sale — Up to 40% OFF</h2>
+          <p class="deal-sub">
+            Don't miss out on today's handpicked discounts on premium
+            electronics. Offer ends when the clock hits zero.
+          </p>
+          <div class="countdown">
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cdH">00</span
+              ><span class="countdown-lbl">Hours</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cdM">00</span
+              ><span class="countdown-lbl">Mins</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cdS">00</span
+              ><span class="countdown-lbl">Secs</span>
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            onclick="showToast('🎉', 'Flash sale is live! Visit us in store.')"
+          >
+            Claim Deal In Store
+          </button>
+        </div>
+        <div class="deal-emoji reveal">🛍️</div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="why">
+      <div class="section-label">Our Promise</div>
+      <h2 class="section-title reveal">Why Shop at NovaTech?</h2>
+      <p class="section-sub reveal">
+        We're not just a shop — we're your trusted tech partner in the
+        community.
+      </p>
+      <div class="why-grid">
+        <div class="why-card reveal reveal-delay-1">
+          <span class="why-icon">✅</span>
+          <div class="why-title">100% Genuine Products</div>
+          <p class="why-text">
+            Every device is sourced directly from authorized distributors with
+            warranty cards and original packaging.
+          </p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <span class="why-icon">⚡</span>
+          <div class="why-title">Expert Guidance</div>
+          <p class="why-text">
+            Our trained staff helps you pick the right gadget based on your
+            needs and budget — no pressure, just clarity.
+          </p>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <span class="why-icon">🔧</span>
+          <div class="why-title">After-Sales Support</div>
+          <p class="why-text">
+            We handle warranty claims, repairs and setup assistance even after
+            you've made your purchase.
+          </p>
+        </div>
+        <div class="why-card reveal reveal-delay-4">
+          <span class="why-icon">💰</span>
+          <div class="why-title">Best Price Guarantee</div>
+          <p class="why-text">
+            Found it cheaper? Show us and we'll match the price. We believe in
+            honest, transparent pricing every day.
+          </p>
+        </div>
+        <div class="why-card reveal reveal-delay-1">
+          <span class="why-icon">🚚</span>
+          <div class="why-title">Easy EMI Options</div>
+          <p class="why-text">
+            Flexible installment plans available on select products so premium
+            tech is always within reach.
+          </p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <span class="why-icon">🌟</span>
+          <div class="why-title">Trusted by Locals</div>
+          <p class="why-text">
+            Serving the Kampur community for years. Over 2,400 happy customers
+            and counting in Assam.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq">
+      <div class="section-label">Questions</div>
+      <h2 class="section-title reveal">Frequently Asked Questions</h2>
+      <p class="section-sub reveal">Got questions? We've got answers.</p>
+      <div class="faq-grid">
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Do you offer home delivery?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes! We offer free delivery within Kampur and nearby areas. For other locations in Assam, nominal delivery charges apply based on distance.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>What warranty do products come with?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">All products come with official manufacturer warranty. We also provide warranty cards and help you with any warranty claims at no extra cost.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Can I get EMI on purchases?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Absolutely! We offer easy EMI options on select products with minimal documentation. You can choose from 3, 6, 9, 12, 18, or 24 month plans.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Do you accept old device exchange?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes! Bring your old smartphone, laptop, or tablet and get instant discount on your new purchase. We offer competitive exchange rates.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>What are your store timings?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We're open Monday to Saturday from 9:00 AM to 8:00 PM, and on Sundays from 10:00 AM to 6:00 PM. We're closed only on major holidays.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Do you provide repair services?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes, we offer repair services including screen replacement, battery issues, and software problems. Most repairs are completed within 24-48 hours.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="section-label">Reviews</div>
+      <h2 class="section-title reveal">What Customers Say</h2>
+      <div class="testi-track">
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">
+            "Got my new phone here — the staff was incredibly helpful and the
+            price was better than anything I found online. Will always come
+            back."
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">R</div>
+            <div>
+              <div class="testi-name">Rahul Bora</div>
+              <div class="testi-loc">Kampur, Assam</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">
+            "Bought earbuds and a smartwatch. The setup support they offered was
+            amazing — they even helped configure the apps. Excellent service."
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">P</div>
+            <div>
+              <div class="testi-name">Priyanka Das</div>
+              <div class="testi-loc">Nagaon, Assam</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="stars">★★★★☆</div>
+          <p class="testi-text">
+            "Finally a proper gadget shop in our area! No need to travel to
+            Guwahati for electronics anymore. Genuine products and great staff."
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">A</div>
+            <div>
+              <div class="testi-name">Ankur Saikia</div>
+              <div class="testi-loc">Hojai, Assam</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-3">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">
+            "Replaced my old laptop here. Got EMI with zero interest and they
+            set it up for me right there. Couldn't ask for more."
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">M</div>
+            <div>
+              <div class="testi-name">Mitali Gogoi</div>
+              <div class="testi-loc">Diphu, Assam</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-4">
+          <div class="stars">★★★★★</div>
+          <p class="testi-text">
+            "The best gadget shop in the region. Huge variety, honest advice,
+            and genuine warranty. Highly recommend to everyone."
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">S</div>
+            <div>
+              <div class="testi-name">Subhash Nath</div>
+              <div class="testi-loc">Kampur, Assam</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title reveal">Visit Our Store</h2>
+      <div class="contact-inner">
+        <div class="contact-info reveal">
+          <p>
+            Come experience the gadgets in person. Our team is ready to help you
+            find exactly what you need.
+          </p>
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-val">
+                Kachua Tiniali, Kampur<br />Nagaon, Assam — 782426
+              </div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Phone</div>
+              <div class="info-val">+91 98XXX XXXXX</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕐</div>
+            <div>
+              <div class="info-label">Hours</div>
+              <div class="info-val">
+                Mon – Sat: 9:00 AM – 8:00 PM<br />Sunday: 10:00 AM – 6:00 PM
+              </div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📧</div>
+            <div>
+              <div class="info-label">Email</div>
+              <div class="info-val">hello@novatech.store</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form reveal reveal-delay-2">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label
+              ><input type="text" placeholder="Rahul Bora" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label
+              ><input type="tel" placeholder="+91 98XXX XXXXX" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Interested In</label>
+            <select>
+              <option>Smartphones</option>
+              <option>Laptops & PCs</option>
+              <option>Smart Watches</option>
+              <option>Earbuds & Audio</option>
+              <option>Cameras</option>
+              <option>Gaming Gear</option>
+              <option>Accessories</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label
+            ><textarea
+              placeholder="Tell us what you're looking for or any query you have..."
+            ></textarea>
+          </div>
+          <button
+            class="btn-primary"
+            style="align-self: flex-start"
+            onclick="showToast('📩', 'Message received! We\'ll call you soon.')"
+          >
+            Send Enquiry
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo">NOVA<span>TECH</span></a>
+          <p class="footer-tagline">
+            Your neighbourhood gadget store — bringing tomorrow's technology to
+            Assam, today.
+          </p>
+          <div class="footer-socials">
+            <a class="social-btn" href="#" title="Facebook">f</a>
+            <a class="social-btn" href="#" title="Instagram">ig</a>
+            <a class="social-btn" href="#" title="WhatsApp">W</a>
+            <a class="social-btn" href="#" title="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#">Smartphones</a></li>
+            <li><a href="#">Laptops</a></li>
+            <li><a href="#">Smart Watches</a></li>
+            <li><a href="#">Earbuds</a></li>
+            <li><a href="#">Cameras</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Warranty Claims</a></li>
+            <li><a href="#">Repair Services</a></li>
+            <li><a href="#">EMI Options</a></li>
+            <li><a href="#">Product Setup</a></li>
+            <li><a href="#">Exchange Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Store</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Brands</a></li>
+            <li><a href="#">Deals & Offers</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy"
+          >© 2025 NovaTech Electronics — Kachua Tiniali, Kampur, Assam</span
+        >
+        <span class="footer-copy">Made with ⚡ for the community</span>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast">
+      <span class="t-icon" id="toastIcon">✅</span>
+      <div class="t-msg" id="toastMsg"></div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to top">↑</button>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
