@@ -123,6 +123,7 @@
       drawCanvas();
 
       /* ─── PRODUCT DATA ─── */
+      // img: replace placeholder URL with a local path e.g. "images/galaxy-s25.jpg"
       const products = [
         {
           emoji: "📱",
@@ -133,6 +134,7 @@
           old: "₹1,34,999",
           badge: "New",
           cat: "phones",
+          img: "https://placehold.co/220x160/1e88e5/ffffff?text=Galaxy+S25",
         },
         {
           emoji: "📱",
@@ -143,6 +145,7 @@
           old: null,
           badge: "Hot",
           cat: "phones",
+          img: "https://placehold.co/220x160/424242/ffffff?text=iPhone+16+Pro",
         },
         {
           emoji: "💻",
@@ -153,6 +156,7 @@
           old: "₹1,19,990",
           badge: "Sale",
           cat: "laptops",
+          img: "https://placehold.co/220x160/c62828/ffffff?text=ROG+Zephyrus",
         },
         {
           emoji: "💻",
@@ -163,6 +167,7 @@
           old: null,
           badge: "New",
           cat: "laptops",
+          img: "https://placehold.co/220x160/43a047/ffffff?text=HP+Spectre+x360",
         },
         {
           emoji: "🎧",
@@ -173,6 +178,7 @@
           old: "₹29,990",
           badge: "Sale",
           cat: "audio",
+          img: "https://placehold.co/220x160/6a1b9a/ffffff?text=Sony+WH-1000XM5",
         },
         {
           emoji: "🎧",
@@ -183,6 +189,7 @@
           old: "₹7,499",
           badge: "Hot",
           cat: "audio",
+          img: "https://placehold.co/220x160/0277bd/ffffff?text=Nothing+Ear+3",
         },
         {
           emoji: "⌚",
@@ -193,6 +200,7 @@
           old: null,
           badge: "New",
           cat: "wearables",
+          img: "https://placehold.co/220x160/558b2f/ffffff?text=Apple+Watch+S10",
         },
         {
           emoji: "⌚",
@@ -203,9 +211,11 @@
           old: "₹5,999",
           badge: "Sale",
           cat: "wearables",
+          img: "https://placehold.co/220x160/00838f/ffffff?text=Noise+Icon+3",
         },
       ];
       let activeFilter = "all";
+      var compareListNT = []; // declared early so renderProducts can access it
       function renderProducts(filter) {
         const grid = document.getElementById("productsGrid");
         const filtered =
@@ -218,7 +228,10 @@
     <div class="prod-card reveal reveal-delay-${(i % 4) + 1}" style="--i:${i}">
       <div class="prod-img" onclick="openQuickView('${p.name}')" style="cursor: pointer;" title="Quick View">
         <span class="${p.badge === "Hot" ? "prod-badge hot" : p.badge === "Sale" ? "prod-badge sale" : "prod-badge"}">${p.badge}</span>
-        <span style="position:relative;z-index:1">${p.emoji}</span>
+        ${p.img
+          ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:inherit;" onerror="this.style.display='none'">`
+          : `<span style="position:relative;z-index:1">${p.emoji}</span>`
+        }
       </div>
       <div class="prod-body">
         <div class="prod-brand">${p.brand}</div>
@@ -491,3 +504,173 @@
       window.scrollToTop = function() {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+
+      /* ─── SPLASH SCREEN ─── */
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const splash = document.getElementById('splash-screen');
+          if (splash) splash.classList.add('hidden');
+        }, 2000);
+      });
+
+      /* ─── LIGHT / DARK MODE ─── */
+      (function initTheme() {
+        const saved = localStorage.getItem('nt-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = saved === 'dark' ? '🌙' : '☀️';
+      })();
+
+      window.toggleTheme = function() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('nt-theme', next);
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = next === 'dark' ? '🌙' : '☀️';
+      };
+
+      /* ─── NEW / REFURBISHED FILTER ─── */
+      // Extend products with condition field
+      products.forEach((p, i) => {
+        // Mark last 3 as refurbished for demo
+        p.condition = i >= products.length - 3 ? 'refurbished' : 'new';
+      });
+
+      // Override filterTab to support new/refurbished
+      window.filterTab = function(btn, filter) {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = filter;
+        renderProducts(filter);
+      };
+
+      function renderProducts(filter) {
+        const grid = document.getElementById("productsGrid");
+        let filtered = products;
+        if (filter === 'new') {
+          filtered = products.filter(p => p.condition === 'new');
+        } else if (filter === 'refurbished') {
+          filtered = products.filter(p => p.condition === 'refurbished');
+        } else if (filter !== 'all') {
+          filtered = products.filter(p => p.cat === filter);
+        }
+
+        grid.innerHTML = filtered.map((p, i) => {
+          const inCompare = compareListNT.some(c => c.name === p.name);
+          const condBadge = p.condition === 'refurbished' ? '<span class="refurb-badge">♻️ Refurb</span>' : '';
+          return `
+            <div class="prod-card reveal reveal-delay-${(i % 4) + 1}" style="--i:${i}">
+              <div class="prod-img" onclick="openQuickView('${p.name}')" style="cursor: pointer;" title="Quick View">
+                <span class="${p.badge === 'Hot' ? 'prod-badge hot' : p.badge === 'Sale' ? 'prod-badge sale' : 'prod-badge'}">${p.badge}</span>
+                ${condBadge}
+                <span style="position:relative;z-index:1">${p.emoji}</span>
+              </div>
+              <div class="prod-body">
+                <div class="prod-brand">${p.brand}</div>
+                <div class="prod-name">${p.name}</div>
+                <div class="prod-spec">${p.spec}</div>
+                <div class="prod-footer">
+                  <div class="prod-price">${p.price}${p.old ? `<span class="old">${p.old}</span>` : ''}</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button class="prod-btn" onclick="showToast('🛒','${p.name} — Visit our store!')">Enquire</button>
+                    <button class="compare-nt-btn ${inCompare ? 'compare-nt-active' : ''}"
+                            onclick="toggleCompareNT('${p.name.replace(/'/g, "\\'")}')"
+                            title="Compare">
+                      ${inCompare ? '✓' : '+'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+        document.querySelectorAll(".reveal").forEach(el => {
+          if (!el.classList.contains("visible")) observer.observe(el);
+        });
+      }
+
+      // Re-render immediately to apply new/refurb condition fields
+      renderProducts('all');
+
+      /* ─── COMPARE FEATURE ─── */
+      // compareListNT is declared near the top of the file
+
+      window.toggleCompareNT = function(productName) {
+        const p = products.find(x => x.name === productName);
+        if (!p) return;
+        const idx = compareListNT.findIndex(c => c.name === p.name);
+        if (idx !== -1) {
+          compareListNT.splice(idx, 1);
+        } else {
+          if (compareListNT.length >= 2) {
+            showToast('⚠️', 'Only 2 products can be compared. Remove one first.');
+            return;
+          }
+          compareListNT.push(p);
+        }
+        updateCompareTrayNT();
+        renderProducts(activeFilter || 'all');
+      };
+
+      function updateCompareTrayNT() {
+        const tray = document.getElementById('compareTray');
+        const slots = document.getElementById('compareSlots');
+        const countEl = document.getElementById('compareCount');
+        const btn = document.getElementById('compareBtn');
+        if (!tray) return;
+
+        countEl.textContent = compareListNT.length;
+        tray.style.display = compareListNT.length > 0 ? 'flex' : 'none';
+        btn.disabled = compareListNT.length < 2;
+
+        slots.innerHTML = compareListNT.map(p => `
+          <div class="compare-slot">
+            <span>${p.emoji} ${p.name}</span>
+            <button onclick="toggleCompareNT('${p.name.replace(/'/g, "\\'")}')" title="Remove">×</button>
+          </div>
+        `).join('');
+      }
+
+      window.showCompare = function() {
+        if (compareListNT.length < 2) return;
+        const [a, b] = compareListNT;
+
+        const col = p => `
+          <div class="compare-col">
+            <div class="compare-emoji-lg">${p.emoji}</div>
+            <div class="compare-brand-sm">${p.brand}</div>
+            <div class="compare-name-lg">${p.name}</div>
+            <div class="compare-row"><label>Price</label><span class="price-cyan">${p.price}</span></div>
+            ${p.old ? `<div class="compare-row"><label>Was</label><span style="text-decoration:line-through;color:var(--muted)">${p.old}</span></div>` : ''}
+            <div class="compare-row"><label>Category</label><span>${p.cat}</span></div>
+            <div class="compare-row"><label>Specs</label><span style="font-size:0.75rem">${p.spec}</span></div>
+            <div class="compare-row"><label>Condition</label><span>${p.condition === 'refurbished' ? '♻️ Refurb' : '🆕 New'}</span></div>
+          </div>`;
+
+        document.getElementById('compareTable').innerHTML = col(a) + col(b);
+        document.getElementById('compareOverlay').style.display = 'block';
+        document.getElementById('compareModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeCompare = function() {
+        document.getElementById('compareOverlay').style.display = 'none';
+        document.getElementById('compareModal').style.display = 'none';
+        document.body.style.overflow = '';
+      };
+
+      window.clearCompare = function() {
+        compareListNT = [];
+        updateCompareTrayNT();
+        renderProducts(activeFilter || 'all');
+      };
+
+      /* ─── FORM SUBMISSION ─── */
+      window.handleFormSubmit = function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const name = form.querySelector('[name="name"]')?.value || 'Customer';
+        showToast('📩', `Thank you, ${name}! We'll contact you soon.`);
+        form.reset();
+      };

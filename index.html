@@ -12,6 +12,15 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+      <div class="splash-inner">
+        <div class="splash-logo">NOVA<span>TECH</span></div>
+        <div class="splash-bar"><div class="splash-fill"></div></div>
+        <div class="splash-tagline">Loading the Future...</div>
+      </div>
+    </div>
+
     <!-- Custom Cursor -->
     <div id="cursor"></div>
     <div id="cursor-ring"></div>
@@ -72,6 +81,8 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div style="display: flex; align-items: center; gap: 1rem;">
+        <!-- Light/Dark Mode Toggle -->
+        <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Mode" aria-label="Toggle theme">🌙</button>
         <!-- Search -->
         <div class="search-container">
           <button class="search-btn" onclick="toggleSearch()" title="Search">🔍</button>
@@ -439,21 +450,13 @@
           <div class="section-label">Catalog</div>
           <h2 class="section-title">Featured Products</h2>
           <div class="filter-tabs">
-            <button class="tab active" onclick="filterTab(this, 'all')">
-              All
-            </button>
-            <button class="tab" onclick="filterTab(this, 'phones')">
-              Phones
-            </button>
-            <button class="tab" onclick="filterTab(this, 'laptops')">
-              Laptops
-            </button>
-            <button class="tab" onclick="filterTab(this, 'audio')">
-              Audio
-            </button>
-            <button class="tab" onclick="filterTab(this, 'wearables')">
-              Wearables
-            </button>
+            <button class="tab active" onclick="filterTab(this, 'all')">All</button>
+            <button class="tab" onclick="filterTab(this, 'phones')">Phones</button>
+            <button class="tab" onclick="filterTab(this, 'laptops')">Laptops</button>
+            <button class="tab" onclick="filterTab(this, 'audio')">Audio</button>
+            <button class="tab" onclick="filterTab(this, 'wearables')">Wearables</button>
+            <button class="tab tab-new" onclick="filterTab(this, 'new')">🆕 New</button>
+            <button class="tab tab-refurb" onclick="filterTab(this, 'refurbished')">♻️ Refurbished</button>
           </div>
         </div>
       </div>
@@ -741,21 +744,35 @@
               <div class="info-val">hello@novatech.store</div>
             </div>
           </div>
+          <!-- Google Maps Embed -->
+          <div class="map-embed-nova">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3580.8!2d92.58!3d26.08!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375b74af03cdad2f%3A0xe4c88e6c7e4d9f4a!2sKampur%2C+Assam!5e0!3m2!1sen!2sin!4v1700000000000"
+              width="100%"
+              height="180"
+              style="border:0;border-radius:10px;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="NovaTech Store Location"
+            ></iframe>
+          </div>
         </div>
         <div class="contact-form reveal reveal-delay-2">
+          <form action="https://formspree.io/f/your-form-id" method="POST" onsubmit="handleFormSubmit(event)">
           <div class="form-row">
             <div class="form-group">
-              <label>Your Name</label
-              ><input type="text" placeholder="Rahul Bora" />
+              <label>Your Name</label>
+              <input type="text" name="name" placeholder="Rahul Bora" required />
             </div>
             <div class="form-group">
-              <label>Phone Number</label
-              ><input type="tel" placeholder="+91 98XXX XXXXX" />
+              <label>Phone Number</label>
+              <input type="tel" name="phone" placeholder="+91 98XXX XXXXX" required />
             </div>
           </div>
           <div class="form-group">
             <label>Interested In</label>
-            <select>
+            <select name="interest">
               <option>Smartphones</option>
               <option>Laptops & PCs</option>
               <option>Smart Watches</option>
@@ -767,21 +784,96 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Message</label
-            ><textarea
+            <label>Message</label>
+            <textarea
+              name="message"
               placeholder="Tell us what you're looking for or any query you have..."
             ></textarea>
           </div>
           <button
+            type="submit"
             class="btn-primary"
             style="align-self: flex-start"
-            onclick="showToast('📩', 'Message received! We\'ll call you soon.')"
           >
             Send Enquiry
           </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- BRANDS WE STOCK -->
+    <section id="brands">
+      <div class="section-label">Partners</div>
+      <h2 class="section-title reveal">Brands We Stock</h2>
+      <p class="section-sub reveal">Premium gadgets from the world's leading tech brands</p>
+      <div class="brands-strip reveal">
+        <div class="brand-logo-card">Samsung</div>
+        <div class="brand-logo-card">Apple</div>
+        <div class="brand-logo-card">OnePlus</div>
+        <div class="brand-logo-card">Sony</div>
+        <div class="brand-logo-card">ASUS</div>
+        <div class="brand-logo-card">HP</div>
+        <div class="brand-logo-card">Lenovo</div>
+        <div class="brand-logo-card">Dell</div>
+        <div class="brand-logo-card">Xiaomi</div>
+        <div class="brand-logo-card">Noise</div>
+        <div class="brand-logo-card">boAt</div>
+        <div class="brand-logo-card">JBL</div>
+      </div>
+    </section>
+
+    <!-- STORE GALLERY -->
+    <section id="gallery">
+      <div class="section-label">Our Store</div>
+      <h2 class="section-title reveal">Store Gallery</h2>
+      <p class="section-sub reveal">Visit us in person at Kachua Tiniali, Kampur</p>
+      <div class="gallery-grid reveal">
+        <div class="gallery-item" style="--gc:rgba(0,229,255,0.15)">
+          <div class="gallery-icon">📱</div>
+          <div class="gallery-label">Smartphone Display</div>
+        </div>
+        <div class="gallery-item" style="--gc:rgba(41,121,255,0.15)">
+          <div class="gallery-icon">💻</div>
+          <div class="gallery-label">Laptop Section</div>
+        </div>
+        <div class="gallery-item" style="--gc:rgba(124,77,255,0.15)">
+          <div class="gallery-icon">🎧</div>
+          <div class="gallery-label">Audio Zone</div>
+        </div>
+        <div class="gallery-item" style="--gc:rgba(0,230,118,0.15)">
+          <div class="gallery-icon">⌚</div>
+          <div class="gallery-label">Wearables Corner</div>
+        </div>
+        <div class="gallery-item" style="--gc:rgba(255,64,129,0.15)">
+          <div class="gallery-icon">🔌</div>
+          <div class="gallery-label">Accessories</div>
+        </div>
+        <div class="gallery-item" style="--gc:rgba(255,193,7,0.15)">
+          <div class="gallery-icon">🔧</div>
+          <div class="gallery-label">Service Desk</div>
         </div>
       </div>
     </section>
+
+    <!-- COMPARE TRAY -->
+    <div id="compareTray" class="compare-tray" style="display:none">
+      <div class="compare-tray-inner">
+        <span class="compare-tray-label">🔄 Compare (<span id="compareCount">0</span>/2)</span>
+        <div id="compareSlots" class="compare-slots"></div>
+        <div class="compare-tray-btns">
+          <button class="btn-primary" onclick="showCompare()" id="compareBtn" disabled>Compare Now</button>
+          <button class="btn-secondary" onclick="clearCompare()">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARE MODAL -->
+    <div class="modal-overlay" id="compareOverlay" onclick="closeCompare()" style="display:none"></div>
+    <div class="compare-modal" id="compareModal" style="display:none">
+      <button class="modal-close" onclick="closeCompare()">×</button>
+      <h2 class="compare-heading">Product Comparison</h2>
+      <div class="compare-table" id="compareTable"></div>
+    </div>
 
     <!-- FOOTER -->
     <footer>
@@ -843,6 +935,15 @@
       <span class="t-icon" id="toastIcon">✅</span>
       <div class="t-msg" id="toastMsg"></div>
     </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919800000000?text=Hi%20NovaTech%21%20I%27m%20interested%20in%20your%20products.%20Can%20you%20help%20me%3F"
+       class="whatsapp-float-nova"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="Chat on WhatsApp">
+      💬
+    </a>
 
     <!-- Back to Top -->
     <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to top">↑</button>
